@@ -25,7 +25,7 @@
 .theme-mist-night   { --bg: linear-gradient(160deg, #3f4c6b 0%, #606c88 55%, #8e9eab 100%); --accent: #e0e7f1; }
 
 .app__bg {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: -1;
   background: var(--bg);
@@ -107,8 +107,9 @@
   display: grid;
   grid-template-columns: minmax(280px, 360px) 1fr;
   gap: 20px;
-  align-items: stretch;
+  align-items: start;
 }
+.layout__side { position: sticky; top: 24px; }
 .layout--single { display: block; }
 
 .panel {
@@ -134,8 +135,7 @@
 /* ---------- Hero card ---------- */
 .hero {
   position: relative;
-  height: 100%;
-  min-height: 460px;
+  min-height: 520px;
   padding: 28px;
   display: flex;
   flex-direction: column;
@@ -274,9 +274,9 @@
   transition: background 0.2s;
 }
 .forecast__day:hover { background: rgba(255, 255, 255, 0.08); }
-.forecast__day--active { background: #fff; color: #13293d; }
-.forecast__day--active:hover { background: #fff; }
-.forecast__day--active img { filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25)); }
+.forecast__day--active { background: #e4ebf5; color: #13293d; }
+.forecast__day--active:hover { background: #e4ebf5; }
+.forecast__day--active img { filter: drop-shadow(0 0 1px rgba(19, 41, 61, 0.6)) drop-shadow(0 3px 6px rgba(19, 41, 61, 0.35)); }
 .forecast__name { font-weight: 600; font-size: 0.88rem; }
 .forecast__temps { display: flex; gap: 8px; font-size: 0.9rem; }
 .forecast__temps span { opacity: 0.65; }
@@ -348,13 +348,13 @@
 
 .meta {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: 8px 24px;
   font-size: 0.85rem;
 }
 .meta div { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
 .meta dt { opacity: 0.7; font-weight: 600; white-space: nowrap; }
-.meta dd { text-align: right; font-weight: 500; }
+.meta dd { text-align: right; font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
 
 /* ---------- Status, raw JSON, footer ---------- */
 .statusline {
@@ -423,10 +423,22 @@
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
   .layout { grid-template-columns: 1fr; }
+  .layout__side { position: static; }
   .hero { min-height: auto; }
   .hero__icon { width: 120px; height: 120px; }
 }
 @media (max-width: 480px) {
+  .app { padding: 16px 12px 24px; }
+  .panel { padding: 12px; }
+  .details { padding: 14px; }
   .search__btn { padding: 9px 12px; }
+  .forecast { grid-template-columns: repeat(5, 1fr); gap: 2px; padding: 6px; }
+  .forecast__day { padding: 8px 2px; }
+  .forecast__day img { width: 40px; height: 40px; }
+  .forecast__temps { flex-direction: column; align-items: center; gap: 0; }
+  .details__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .detail { padding: 10px; gap: 6px; }
+  .detail__icon { width: 20px; font-size: 1.05rem; }
+  .detail__value { font-size: 1rem; }
   .brand img { display: none; }
 }

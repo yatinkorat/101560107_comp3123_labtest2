@@ -6,8 +6,8 @@ switch between °C and °F, and the whole page re-themes itself based on the wea
 
 - **Student ID:** 101560107
 - **Course:** COMP3123 – Full Stack Development I, Lab Test 2
-- **Live demo:** https://YOUR-VERCEL-URL.vercel.app  <!-- replace after deploying -->
-- **GitHub:** https://github.com/YOUR-GITHUB-USERNAME/101560107_comp3123_labtest2  <!-- replace -->
+- **Live demo:** https://101560107-comp3123-labtest2.vercel.app
+- **GitHub:** https://github.com/yatinkorat/101560107_comp3123_labtest2
 
 ---
 
@@ -90,7 +90,7 @@ src/
 Requirements: Node.js 20+ and npm.
 
 ```bash
-git clone https://github.com/YOUR-GITHUB-USERNAME/101560107_comp3123_labtest2.git
+git clone https://github.com/yatinkorat/101560107_comp3123_labtest2.git
 cd 101560107_comp3123_labtest2
 npm install
 cp .env.example .env        # then paste your key into .env
