@@ -408,6 +408,18 @@
 .skeleton--tall { min-height: 380px; }
 @keyframes shimmer { to { background-position: -200% 0; } }
 
+/* ---------- Empty state ---------- */
+.empty {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+.empty img { opacity: 0.8; }
+.empty__hint { font-weight: 400; font-size: 0.9rem; opacity: 0.7; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
   .layout { grid-template-columns: 1fr; }

@@ -81,7 +81,17 @@ export default function App() {
 
       <main className="layout">
         <div className="layout__side">
-          {weather ? <CurrentWeatherCard weather={weather} unit={unit} /> : <div className="hero card skeleton" />}
+          {weather ? (
+            <CurrentWeatherCard weather={weather} unit={unit} />
+          ) : loading ? (
+            <div className="hero card skeleton" />
+          ) : (
+            <div className="hero card empty">
+              <img src="https://openweathermap.org/img/wn/50d@4x.png" alt="" width="150" height="150" />
+              <p>No weather to show yet.</p>
+              <p className="empty__hint">Search for a city to get started.</p>
+            </div>
+          )}
         </div>
 
         <div className="layout__main panel">
@@ -107,7 +117,7 @@ export default function App() {
               <WeatherDetails weather={weather} unit={unit} />
             </>
           ) : (
-            !error && <div className="details card card--glass skeleton skeleton--tall" />
+            loading && <div className="details card card--glass skeleton skeleton--tall" />
           )}
 
           <div className="statusline">
